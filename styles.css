@@ -1,4 +1,4 @@
-/* Everlong v3.4 - Light, Shadow & Revelation. Keep original image unchanged. */
+/* Everlong v3.5 - Immersive Mobile. Keep original image unchanged. */
 [hidden] {
   display: none !important;
 }
@@ -678,4 +678,75 @@ a:focus-visible {
     display: none !important;
     animation: none !important;
   }
+}
+
+
+/* =========================================================
+   EVERLONG v3.5: Immersive mobile presentation
+   Preserve the v3.4 lighting, timing and fullscreen JS.
+   No space reserved below the artwork in landscape mobile.
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 650px) and (pointer: coarse) {
+  .experience {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    justify-content: center;
+  }
+  .experience .stage,
+  .mode-desktop .stage {
+    width: min(100vw, 200svh);
+    max-width: none;
+    aspect-ratio: 2 / 1;
+    flex: 0 0 auto;
+  }
+  .experience .actions {
+    position: absolute;
+    z-index: 10;
+    /* Align with the bottom-right corner of the centered 2:1 stage. */
+    right: calc((100vw - min(100vw, 200svh)) / 2 + 12px);
+    bottom: calc((100svh - min(100svh, 50vw)) / 2 + 9px);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 1.2vw, 16px);
+    max-width: min(100vw, 200svh);
+  }
+  .experience .actions button,
+  .experience .actions a {
+    font-size: clamp(9px, 1.25vw, 12px);
+    line-height: 1.2;
+    padding: 6px 2px;
+    white-space: nowrap;
+    color: #a58a72;
+    text-shadow: 0 1px 4px #06131b;
+  }
+}
+/* Portrait remains functional; the visitor can turn the phone sideways
+   for a larger, more detailed view. This does not lock orientation. */
+@media (orientation: portrait) and (max-width: 800px) and (pointer: coarse) {
+  .intro::after {
+    content: "For å se detaljene best: snu telefonen sidelengs";
+    display: block;
+    max-width: 19rem;
+    margin-top: 1.2rem;
+    color: #a28b75;
+    font-size: .82rem;
+    line-height: 1.5;
+    opacity: .75;
+  }
+}
+
+/* Final-artwork exploration, activated by JS after 14 seconds. */
+.experience.zoom-ready .stage { touch-action:none; }
+.experience.zoom-ready .final {
+  transform:translate3d(var(--zoom-x,0px),var(--zoom-y,0px),0) scale(var(--zoom-scale,1));
+  transform-origin:center center;
+  will-change:transform;
 }
