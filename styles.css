@@ -1,0 +1,681 @@
+/* Everlong v3.4 - Light, Shadow & Revelation. Keep original image unchanged. */
+[hidden] {
+  display: none !important;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #06131b;
+  color: #f3e9d7;
+  font-family: Georgia, serif;
+}
+button,
+a {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #a88b68;
+  border-radius: 6px;
+  background: #1b2a32;
+  color: #f3e9d7;
+  padding: 0.65rem 1.1rem;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e4b16c;
+  outline-offset: 3px;
+}
+.intro {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 2rem;
+  text-align: center;
+}
+.intro h1 {
+  font-weight: normal;
+  letter-spacing: 0.32em;
+}
+.intro p {
+  max-width: 33rem;
+  line-height: 1.6;
+}
+.experience {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+}
+.stage {
+  position: relative;
+  width: min(100%, calc((100svh - 8rem) * 2));
+  aspect-ratio: 2/1;
+  overflow: hidden;
+  background: #06131b;
+  isolation: isolate;
+  --first-x: 50.5%;
+  --first-y: 62.5%;
+  --second-x: 74%;
+  --second-y: 43%;
+  --first-power: 0.74;
+  --second-power: 0.94;
+  --connection-power: 0.68;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.camera {
+  object-fit: cover;
+  transform-origin: center;
+}
+.final {
+  object-fit: contain;
+  opacity: 0;
+}
+.darkness {
+  position: absolute;
+  inset: 0;
+  background: #06131b;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 2;
+}
+.playing .darkness {
+  animation: unveil 14s linear both;
+}
+.playing .final {
+  animation: finale 14s ease-in-out both;
+}
+.playing .camera {
+  animation: landscapeCamera 14s ease-in-out both;
+}
+/* More of the actual copper image is visible early, but still emerges from darkness. */
+@keyframes unveil {
+  0% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.87;
+  }
+  25% {
+    opacity: 0.66;
+  }
+  40% {
+    opacity: 0.39;
+  }
+  55% {
+    opacity: 0.19;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes finale {
+  0%,
+  78% {
+    opacity: 0;
+  }
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes landscapeCamera {
+  0% {
+    transform: scale(1.012);
+  }
+  60% {
+    transform: scale(1.008);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* Four purely CSS light layers. Their opacity is zero at the end. */
+.lighting-first,
+.lighting-connection,
+.lighting-second,
+.lighting-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+/* Tight bright heart plus a wider, much dimmer halo. */
+.lighting-first {
+  background: radial-gradient(
+      ellipse 5% 9% at var(--first-x) var(--first-y),
+      rgba(255, 244, 215, 0.9) 0%,
+      rgba(255, 196, 112, 0.52) 30%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 17% 25% at var(--first-x) var(--first-y),
+      rgba(232, 131, 61, 0.32),
+      rgba(165, 67, 35, 0.09) 48%,
+      transparent 78%
+    );
+  filter: blur(8px);
+  transform-origin: var(--first-x) var(--first-y);
+}
+/* A localized travelling glimmer, not a beam spanning the image. */
+.lighting-connection {
+  background: radial-gradient(
+      ellipse 11% 9% at 50% 50%,
+      rgba(255, 225, 167, 0.52) 0%,
+      rgba(223, 139, 70, 0.24) 35%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 20% 15% at 50% 50%,
+      rgba(202, 103, 47, 0.13),
+      transparent 75%
+    );
+  filter: blur(13px);
+  transform: translate(-12%, 12%) scale(0.85);
+}
+.lighting-second {
+  background: radial-gradient(
+      ellipse 5% 9% at var(--second-x) var(--second-y),
+      rgba(255, 249, 226, 0.96) 0%,
+      rgba(255, 198, 110, 0.62) 32%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 20% 27% at var(--second-x) var(--second-y),
+      rgba(244, 140, 59, 0.4),
+      rgba(171, 65, 34, 0.11) 50%,
+      transparent 80%
+    );
+  filter: blur(9px);
+  transform-origin: var(--second-x) var(--second-y);
+}
+.lighting-atmosphere {
+  background: radial-gradient(
+      ellipse 24% 14% at 22% 94%,
+      rgba(255, 218, 163, 0.36),
+      rgba(207, 132, 77, 0.13) 48%,
+      transparent 86%
+    ),
+    radial-gradient(
+      ellipse 42% 37% at 63% 52%,
+      rgba(145, 78, 38, 0.12),
+      transparent 78%
+    );
+  filter: blur(25px);
+}
+.playing .lighting-first {
+  animation: firstLight 14s linear both;
+}
+.playing .lighting-connection {
+  animation: connectionLight 14s ease-in-out both;
+}
+.playing .lighting-second {
+  animation: secondLight 14s linear both;
+}
+.playing .lighting-atmosphere {
+  animation: atmosphereLight 14s ease-in-out both;
+}
+@keyframes firstLight {
+  0%,
+  17% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  25% {
+    opacity: 0.22;
+    transform: scale(0.94);
+  }
+  32% {
+    opacity: var(--first-power);
+    transform: scale(1.04);
+  }
+  36% {
+    opacity: 0.38;
+    transform: scale(0.97);
+  }
+  41% {
+    opacity: 0.66;
+    transform: scale(1.02);
+  }
+  47% {
+    opacity: 0.32;
+  }
+  56% {
+    opacity: 0.24;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes connectionLight {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translate(-12%, 12%) scale(0.7);
+  }
+  44% {
+    opacity: 0.18;
+    transform: translate(-9%, 9%) scale(0.8);
+  }
+  51% {
+    opacity: var(--connection-power);
+    transform: translate(0%, 0%) scale(1);
+  }
+  56% {
+    opacity: 0.29;
+    transform: translate(8%, -6%) scale(0.82);
+  }
+  62% {
+    opacity: 0.56;
+    transform: translate(15%, -11%) scale(0.95);
+  }
+  68% {
+    opacity: 0.12;
+    transform: translate(20%, -14%) scale(0.78);
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translate(20%, -14%) scale(0.78);
+  }
+}
+@keyframes secondLight {
+  0%,
+  59% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  64% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  68% {
+    opacity: var(--second-power);
+    transform: scale(1.09);
+  }
+  71% {
+    opacity: 0.32;
+    transform: scale(0.97);
+  }
+  74% {
+    opacity: 0.87;
+    transform: scale(1.06);
+  }
+  77% {
+    opacity: 0.42;
+    transform: scale(0.99);
+  }
+  80% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  86% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes atmosphereLight {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.12;
+  }
+  52% {
+    opacity: 0.2;
+  }
+  70% {
+    opacity: 0.26;
+  }
+  84% {
+    opacity: 0.16;
+  }
+  91% {
+    opacity: 0.72;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Original subdued controls and delayed reveal. */
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 44px;
+  gap: 28px;
+}
+.actions button,
+.actions a {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 10px 6px;
+  color: #927b68;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: normal;
+  text-decoration: none;
+  opacity: 0.68;
+  transition: opacity 0.6s ease, color 0.6s ease;
+}
+.actions button:hover,
+.actions a:hover,
+.actions button:focus-visible,
+.actions a:focus-visible {
+  color: #c5a98b;
+  opacity: 1;
+}
+.experience.playing .actions {
+  opacity: 0;
+  animation: revealControls 2.5s ease 17s forwards;
+}
+@keyframes revealControls {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 768px) {
+  .actions {
+    margin-top: 26px;
+    gap: 12px;
+  }
+  .actions button,
+  .actions a {
+    font-size: 14px;
+  }
+}
+@media (orientation: portrait) and (max-width: 800px) {
+  .stage {
+    width: min(100%, calc((100svh - 9rem) * 0.5625));
+    aspect-ratio: 9/16;
+  }
+  .camera {
+    object-fit: cover;
+  }
+  .final {
+    object-fit: contain;
+  }
+  .playing .camera {
+    animation: portraitCamera 14s ease-in-out both;
+  }
+  /* End with the full 2:1 artwork, not a cropped portrait camera layer. */
+  .experience.playing .stage {
+    animation: portraitStageReveal 14s ease-in-out both;
+  }
+  .experience.playing .camera {
+    animation: portraitCamera 14s ease-in-out both,
+      portraitCameraFade 14s linear both;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    column-gap: 12px;
+    row-gap: 4px;
+    max-width: 100%;
+  }
+  #exit-fullscreen {
+    grid-column: 1/-1;
+  }
+  .actions a[href*="open.spotify"] {
+    grid-column: 1/-1;
+  }
+}
+@keyframes portraitCamera {
+  0% {
+    object-position: 0% center;
+    transform: scale(1.45);
+  }
+  30% {
+    object-position: 46% center;
+    transform: scale(1.22);
+  }
+  52% {
+    object-position: 62% center;
+    transform: scale(1.36);
+  }
+  72% {
+    object-position: 100% center;
+    transform: scale(1.24);
+  }
+  85%,
+  100% {
+    object-position: center;
+    transform: scale(1);
+  }
+}
+@keyframes portraitCameraFade {
+  0%,
+  78% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes portraitStageReveal {
+  0%,
+  78% {
+    aspect-ratio: 9/16;
+    width: min(100%, calc((100svh - 9rem) * 0.5625));
+  }
+  92%,
+  100% {
+    aspect-ratio: 2/1;
+    width: min(100%, calc((100svh - 9rem) * 2));
+  }
+}
+.mode-desktop .stage {
+  max-width: 1400px;
+}
+.mode-desktop.playing .camera {
+  animation: desktopCamera 14s ease-in-out both;
+}
+@keyframes desktopCamera {
+  0% {
+    transform: scale(1.012);
+  }
+  55% {
+    transform: scale(1.008);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing .camera,
+  .playing .darkness,
+  .playing .lighting-first,
+  .playing .lighting-connection,
+  .playing .lighting-second,
+  .playing .lighting-atmosphere,
+  .playing .final {
+    animation: none !important;
+  }
+  .camera,
+  .darkness,
+  .lighting-first,
+  .lighting-connection,
+  .lighting-second,
+  .lighting-atmosphere {
+    display: none !important;
+  }
+  .final {
+    opacity: 1 !important;
+  }
+  .experience.playing .stage {
+    animation: none !important;
+  }
+}
+
+/* v3.4: shadows are painted ABOVE the artwork but BELOW the warm light.
+   No HTML changes, SVG or external image masks are required. */
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+/* A broad soft opening around the first explosion; the rest stays subdued. */
+.stage::before {
+  background: radial-gradient(
+    ellipse 29% 39% at 50.5% 62.5%,
+    rgba(4, 12, 18, 0.05) 0%,
+    rgba(4, 12, 18, 0.18) 36%,
+    rgba(4, 12, 18, 0.76) 85%,
+    rgba(4, 12, 18, 0.83) 100%
+  );
+}
+/* Keep the second moment concealed until it answers the first. */
+.stage::after {
+  background: radial-gradient(
+    ellipse 39% 52% at 74% 43%,
+    rgba(4, 12, 18, 0.84) 0%,
+    rgba(4, 12, 18, 0.75) 36%,
+    rgba(4, 12, 18, 0.14) 88%,
+    transparent 100%
+  );
+}
+.playing .stage::before {
+  animation: shadowFocus 14s ease-in-out both;
+}
+.playing .stage::after {
+  animation: shadowSecond 14s ease-in-out both;
+}
+@keyframes shadowFocus {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.68;
+  }
+  36% {
+    opacity: 0.92;
+  }
+  47% {
+    opacity: 0.74;
+  }
+  59% {
+    opacity: 0.55;
+  }
+  69% {
+    opacity: 0.84;
+  }
+  79% {
+    opacity: 0.57;
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes shadowSecond {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  26%,
+  48% {
+    opacity: 1;
+  }
+  59% {
+    opacity: 0.88;
+  }
+  67% {
+    opacity: 0.28;
+  }
+  73%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Small personal glints, centered on C (41%,71%) and B (66%,68%).
+   These are illumination only; they do not redraw the letters. */
+.lighting-first {
+  background: radial-gradient(
+      ellipse 2.5% 4.5% at 41% 71%,
+      rgba(255, 225, 167, 0.62),
+      rgba(234, 151, 84, 0.2) 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 5% 9% at var(--first-x) var(--first-y),
+      rgba(255, 244, 215, 0.9) 0%,
+      rgba(255, 196, 112, 0.52) 30%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 17% 25% at var(--first-x) var(--first-y),
+      rgba(232, 131, 61, 0.32),
+      rgba(165, 67, 35, 0.09) 48%,
+      transparent 78%
+    );
+}
+.lighting-second {
+  background: radial-gradient(
+      ellipse 2.5% 4.5% at 66% 68%,
+      rgba(255, 227, 175, 0.54),
+      rgba(228, 140, 76, 0.18) 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 5% 9% at var(--second-x) var(--second-y),
+      rgba(255, 249, 226, 0.96) 0%,
+      rgba(255, 198, 110, 0.62) 32%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 20% 27% at var(--second-x) var(--second-y),
+      rgba(244, 140, 59, 0.4),
+      rgba(171, 65, 34, 0.11) 50%,
+      transparent 80%
+    );
+}
+/* The image and text return fully, with all shadows and highlights gone at 14s. */
+@media (prefers-reduced-motion: reduce) {
+  .stage::before,
+  .stage::after {
+    display: none !important;
+    animation: none !important;
+  }
+}
